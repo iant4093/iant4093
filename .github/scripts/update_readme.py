@@ -1,6 +1,6 @@
 """Keeps each card in README.md in step with the app's latest release.
 
-Each card has the app name as a heading, then a row of small pills (status,
+Each card has the app name as a heading (an SVG wordmark from make_wordmarks.py), then a row of small pills (status,
 version, release date), then download buttons, then the description. The
 status label is hand-written in the card's "<!-- status: ... -->" comment and
 kept; the version, date, pills and buttons come from the latest release. The
@@ -29,7 +29,7 @@ BUTTON_HEIGHT = 32
 PILL_HEIGHT = 22
 
 HEADING = re.compile(
-    rf'^(\s*)<h3 align="center"><a href="https://github\.com/{re.escape(OWNER)}/([^"/]+)">([^<]+)</a></h3>\s*$')
+    rf'^(\s*)<h3 align="center"><a href="https://github\.com/{re.escape(OWNER)}/([^"/]+)">(.*)</a></h3>\s*$')
 STATUS = re.compile(r'^\s*<p align="center"><!-- status: ([^>]*?) -->')
 DOWNLOADS = re.compile(r'^\s*<p align="center"><!-- downloads -->')
 
