@@ -2,9 +2,9 @@
 
 A card's name line reads "<status> · <version> · <date>" in small print; the
 status label is hand-written and kept, the version and date come from the
-release. Under the description, a centered row of download buttons links to
-the release's macOS, Windows and iPhone installers. Everything else stays as
-written.
+release. Right under it, a centered row of download buttons links to the
+release's macOS, Windows and iPhone installers, so the buttons line up across a
+row however long each description is. Everything else stays as written.
 """
 import datetime
 import json
@@ -27,7 +27,6 @@ PLATFORMS = [
 NAME_LINE = re.compile(
     rf'^(\s*)<p align="center"><a href="https://github\.com/{re.escape(OWNER)}/([^"/]+)">'
     r'<strong>([^<]+)</strong></a><br><sub>([^<·]*?)(?: · <a [^>]*>[^<]*</a> · [A-Z][a-z]{2} \d{1,2}, \d{4})?</sub></p>\s*$')
-DESCRIPTION = re.compile(r'^\s*<p align="center">(?!<!-- downloads -->)')
 DOWNLOADS = re.compile(r'^\s*<p align="center"><!-- downloads -->')
 
 
@@ -64,7 +63,7 @@ def buttons(repo, rel):
                 out.append(
                     f'<a href="{url}"><picture>'
                     f'<source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/{key}-dark.svg">'
-                    f'<img src="./assets/buttons/{key}-light.svg" height="28" alt="Download for {label}">'
+                    f'<img src="./assets/buttons/{key}-light.svg" height="40" alt="Download for {label}">'
                     f'</picture></a>')
                 break
     return " ".join(out)
@@ -75,41 +74,35 @@ def main():
         lines = f.read().split("\n")
 
     out = []
-    pending = None  # (indent, buttons) waiting for the description to pass
-    i = 0
-    while i < len(lines):
-        line = lines[i]
+    rewritten = False  # this card's button row was just rewritten under its name
+    for line in lines:
+        if "</td>" in line:
+            rewritten = False
+        if DOWNLOADS.match(line):
+            if not rewritten:
+                out.append(line)  # no release info this run: keep the buttons as they are
+            continue
         m = NAME_LINE.match(line)
-        if m:
-            indent, repo, name, status = m.groups()
-            status = status.strip()
-            rel = None if repo in SKIP else latest(repo)
-            if rel:
-                tag = rel["tag_name"]
-                line = (f'{indent}<p align="center"><a href="https://github.com/{OWNER}/{repo}">'
-                        f'<strong>{name}</strong></a><br><sub>{status} · '
-                        f'<a href="https://github.com/{OWNER}/{repo}/releases/tag/{tag}">{tag}</a>'
-                        f' · {date_label(rel["published_at"])}</sub></p>')
-                pending = (indent, buttons(repo, rel))
-                print(f"{repo}: {tag}")
-            else:
-                pending = None
+        if not m:
             out.append(line)
-            i += 1
             continue
-        if pending is not None and DESCRIPTION.match(line):
+        rewritten = False
+        indent, repo, name, status = m.groups()
+        status = status.strip()
+        rel = None if repo in SKIP else latest(repo)
+        if not rel:
             out.append(line)
-            i += 1
-            # Drop the old button row, if any, and write the current one.
-            if i < len(lines) and DOWNLOADS.match(lines[i]):
-                i += 1
-            indent, row = pending
-            if row:
-                out.append(f'{indent}<p align="center"><!-- downloads -->{row}</p>')
-            pending = None
             continue
-        out.append(line)
-        i += 1
+        tag = rel["tag_name"]
+        out.append(f'{indent}<p align="center"><a href="https://github.com/{OWNER}/{repo}">'
+                   f'<strong>{name}</strong></a><br><sub>{status} · '
+                   f'<a href="https://github.com/{OWNER}/{repo}/releases/tag/{tag}">{tag}</a>'
+                   f' · {date_label(rel["published_at"])}</sub></p>')
+        row = buttons(repo, rel)
+        if row:
+            out.append(f'{indent}<p align="center"><!-- downloads -->{row}</p>')
+        rewritten = True
+        print(f"{repo}: {tag}")
 
     with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(out))
