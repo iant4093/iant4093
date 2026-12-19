@@ -1,8 +1,8 @@
 name: Update app versions
 
-# Keeps the version next to each app in README.md in step with that app's
-# latest release. Only the version link after the status label changes; the
-# Done/Beta/In progress labels and everything else stay as written.
+# Keeps each app's version, release date and download links in README.md in
+# step with that app's latest release. The Done/Beta/In progress labels and
+# everything else stay as written.
 on:
   schedule:
     - cron: "17 */3 * * *" # every 3 hours
@@ -20,64 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Update versions in README.md
+      - name: Update versions, dates and downloads in README.md
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
-        run: |
-          python3 - <<'PY'
-          import json, os, re, urllib.request
-
-          owner = os.environ["OWNER"]
-          token = os.environ["GH_TOKEN"]
-          # Left as written: not an app, or looked after elsewhere.
-          skip = {"photographywebsite", "TruongFlix", "TruongRoom"}
-          release_tag = re.compile(r"^(v\d|build-\d)")
-
-          def latest(repo):
-              req = urllib.request.Request(
-                  f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=20",
-                  headers={"Authorization": f"Bearer {token}",
-                           "Accept": "application/vnd.github+json"})
-              try:
-                  with urllib.request.urlopen(req, timeout=30) as r:
-                      releases = json.load(r)
-              except Exception as e:
-                  print(f"{repo}: no release info ({e})")
-                  return None
-              for rel in releases:
-                  if not rel["draft"] and not rel["prerelease"] and release_tag.match(rel["tag_name"]):
-                      return rel["tag_name"]
-              print(f"{repo}: no app release yet")
-              return None
-
-          repo_link = re.compile(rf'^\s*<a href="https://github\.com/{re.escape(owner)}/([^"/]+)">\s*$')
-          status = re.compile(r'^(\s*· <strong>[^<]*</strong>)(?: · <a href="[^"]*/releases/[^"]*">[^<]*</a>)?\s*$')
-
-          with open("README.md", encoding="utf-8") as f:
-              lines = f.read().split("\n")
-
-          repo = None
-          for i, line in enumerate(lines):
-              m = repo_link.match(line)
-              if m:
-                  repo = m.group(1)
-                  continue
-              m = status.match(line)
-              if m and repo:
-                  if repo not in skip:
-                      tag = latest(repo)
-                      if tag:
-                          lines[i] = (f'{m.group(1)} · <a href="https://github.com/{owner}/{repo}'
-                                      f'/releases/tag/{tag}">{tag}</a>')
-                          print(f"{repo}: {tag}")
-                  repo = None
-
-          with open("README.md", "w", encoding="utf-8") as f:
-              f.write("\n".join(lines))
-          PY
+        run: python3 .github/scripts/update_readme.py
 
       - name: Commit if anything changed
         run: |
