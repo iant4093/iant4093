@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="22" viewBox="0 0 209.8 22" role="img" aria-label="Done · v1.0.56 · Dec 19, 2026">
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="22" viewBox="0 0 209.8 22" role="img" aria-label="Done · v1.0.78 · Dec 19, 2026">
   <rect x="0.5" y="0.5" width="46.9" height="21" rx="10.5" fill="#f6f8fa" stroke="#d0d7de"/>
   <text x="10.5" y="15" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" textLength="26.9" lengthAdjust="spacingAndGlyphs">Done</text>
   <rect x="53.4" y="0.5" width="58.9" height="21" rx="10.5" fill="#f6f8fa" stroke="#d0d7de"/>
-  <text x="63.4" y="15" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" textLength="38.9" lengthAdjust="spacingAndGlyphs">v1.0.56</text>
+  <text x="63.4" y="15" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" textLength="38.9" lengthAdjust="spacingAndGlyphs">v1.0.78</text>
   <rect x="118.3" y="0.5" width="91.0" height="21" rx="10.5" fill="#f6f8fa" stroke="#d0d7de"/>
   <text x="128.3" y="15" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" textLength="71.0" lengthAdjust="spacingAndGlyphs">Dec 19, 2026</text>
 </svg>
