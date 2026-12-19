@@ -168,4 +168,30 @@
       </td>
     </tr>
   </tbody>
+  <tbody>
+    <tr>
+      <td width="50%" valign="top">
+        <a href="https://github.com/iant4093/TruongCode">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/truongcode-dark.webp">
+            <img src="./assets/projects/truongcode.webp" width="100%" alt="">
+          </picture>
+          <br><strong>TruongCode</strong>
+        </a>
+        · <strong>In progress</strong>
+        <br>AI coding workbench for macOS and Windows, in the app or the terminal.
+      </td>
+      <td width="50%" valign="top">
+        <a href="https://github.com/iant4093/TruongLauncher">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/truonglauncher-dark.webp">
+            <img src="./assets/projects/truonglauncher.webp" width="100%" alt="">
+          </picture>
+          <br><strong>TruongLauncher</strong>
+        </a>
+        · <strong>Done</strong>
+        <br>Installs, opens and updates every Truong app.
+      </td>
+    </tr>
+  </tbody>
 </table>
