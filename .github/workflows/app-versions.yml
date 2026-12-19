@@ -1,6 +1,6 @@
 name: Update app versions
 
-# Keeps each app's version, release date and download links in README.md in
+# Keeps each app card's version, release date and download buttons in README.md in
 # step with that app's latest release. The Done/Beta/In progress labels and
 # everything else stay as written.
 on:
