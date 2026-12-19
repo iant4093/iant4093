@@ -34,10 +34,8 @@ STATUS = re.compile(r'^\s*<p align="center"><!-- status: ([^>]*?) -->')
 DOWNLOADS = re.compile(r'^\s*<p align="center"><!-- downloads -->')
 
 THEMES = {
-    "light": dict(bg="#f6f8fa", border="#d0d7de", fg="#1f2328", sub="#59636e",
-                  green="#1a7f37", amber="#bf8700", blue="#0969da", gray="#818b98"),
-    "dark": dict(bg="#151b23", border="#3d444d", fg="#f0f6fc", sub="#9198a1",
-                 green="#3fb950", amber="#d29922", blue="#4493f8", gray="#9198a1"),
+    "light": dict(bg="#f6f8fa", border="#d0d7de", fg="#1f2328", sub="#59636e"),
+    "dark": dict(bg="#151b23", border="#3d444d", fg="#f0f6fc", sub="#9198a1"),
 }
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 # Rough glyph widths at 12px, used to size each pill; textLength keeps the text inside it.
@@ -58,31 +56,17 @@ def text_width(text):
     return w
 
 
-def status_color(status):
-    s = status.lower()
-    if s in ("done", "live"):
-        return "green"
-    if s == "beta":
-        return "blue"
-    if "progress" in s or "%" in s:
-        return "amber"
-    return "gray"
-
-
-def pills_svg(parts, color, theme):
+def pills_svg(parts, theme):
     c = THEMES[theme]
     x, items = 0.5, []
     for i, text in enumerate(parts):
         tw = text_width(text)
-        dot = 14 if i == 0 else 0
-        w = 10 + dot + tw + 10
+        w = 10 + tw + 10
         items.append(f'<rect x="{x:.1f}" y="0.5" width="{w:.1f}" height="{PILL_HEIGHT - 1}" '
                      f'rx="{(PILL_HEIGHT - 1) / 2}" fill="{c["bg"]}" stroke="{c["border"]}"/>')
-        if dot:
-            items.append(f'<circle cx="{x + 13:.1f}" cy="{PILL_HEIGHT / 2}" r="3.5" fill="{c[color]}"/>')
         fill = c["fg"] if i == 0 else c["sub"]
         weight = 600 if i == 0 else 500
-        items.append(f'<text x="{x + 10 + dot:.1f}" y="15" fill="{fill}" font-family="{FONT}" '
+        items.append(f'<text x="{x + 10:.1f}" y="15" fill="{fill}" font-family="{FONT}" '
                      f'font-size="12" font-weight="{weight}" textLength="{tw:.1f}" '
                      f'lengthAdjust="spacingAndGlyphs">{html.escape(text)}</text>')
         x += w + 6
@@ -133,11 +117,11 @@ def buttons(repo, rel):
     return " ".join(out)
 
 
-def write_pills(slug, parts, color):
+def write_pills(slug, parts):
     os.makedirs("assets/badges", exist_ok=True)
     for theme in THEMES:
         with open(f"assets/badges/{slug}-{theme}.svg", "w", encoding="utf-8") as f:
-            f.write(pills_svg(parts, color, theme))
+            f.write(pills_svg(parts, theme))
 
 
 def main():
@@ -179,7 +163,7 @@ def main():
             link = f"https://github.com/{OWNER}/{repo}/releases/tag/{tag}"
             print(f"{repo}: {tag}")
         if parts:
-            write_pills(slug, parts, status_color(status))
+            write_pills(slug, parts)
             out.append(f'{indent}<p align="center"><!-- status: {status} --><a href="{link}">'
                        f'{picture(f"./assets/badges/{slug}", PILL_HEIGHT, " · ".join(parts))}</a></p>')
         row = buttons(repo, rel) if rel else ""
