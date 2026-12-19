@@ -175,8 +175,8 @@
           </picture>
         </a>
         <p align="center"><a href="https://github.com/iant4093/TruongCode"><strong>TruongCode</strong></a><br><sub>In progress · <a href="https://github.com/iant4093/TruongCode/releases/tag/v0.1.122">v0.1.122</a> · Dec 19, 2026</sub></p>
+        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongCode/releases/download/v0.1.122/TruongCode-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="40" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongCode/releases/download/v0.1.122/TruongCode-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="40" alt="Download for Windows"></picture></a></p>
         <p align="center">AI coding workbench for macOS and Windows, in the app or the terminal.</p>
-        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongCode/releases/download/v0.1.122/TruongCode-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="28" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongCode/releases/download/v0.1.122/TruongCode-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="28" alt="Download for Windows"></picture></a></p>
       </td>
       <td width="50%" valign="top">
         <a href="https://github.com/iant4093/TruongLauncher">
