@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="266" height="22" viewBox="0 0 265.6 22" role="img" aria-label="In progress · v0.1.122 · Dec 19, 2026">
-  <rect x="0.5" y="0.5" width="99.3" height="21" rx="10.5" fill="#f6f8fa" stroke="#d0d7de"/>
-  <circle cx="13.5" cy="11.0" r="3.5" fill="#bf8700"/>
-  <text x="24.5" y="15" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" textLength="65.3" lengthAdjust="spacingAndGlyphs">In progress</text>
-  <rect x="105.8" y="0.5" width="62.3" height="21" rx="10.5" fill="#f6f8fa" stroke="#d0d7de"/>
-  <text x="115.8" y="15" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" textLength="42.3" lengthAdjust="spacingAndGlyphs">v0.1.122</text>
-  <rect x="174.1" y="0.5" width="91.0" height="21" rx="10.5" fill="#f6f8fa" stroke="#d0d7de"/>
-  <text x="184.1" y="15" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" textLength="71.0" lengthAdjust="spacingAndGlyphs">Dec 19, 2026</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="22" viewBox="0 0 251.6 22" role="img" aria-label="In progress · v0.1.122 · Dec 19, 2026">
+  <rect x="0.5" y="0.5" width="85.3" height="21" rx="10.5" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="10.5" y="15" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" textLength="65.3" lengthAdjust="spacingAndGlyphs">In progress</text>
+  <rect x="91.8" y="0.5" width="62.3" height="21" rx="10.5" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="101.8" y="15" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" textLength="42.3" lengthAdjust="spacingAndGlyphs">v0.1.122</text>
+  <rect x="160.1" y="0.5" width="91.0" height="21" rx="10.5" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="170.1" y="15" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" textLength="71.0" lengthAdjust="spacingAndGlyphs">Dec 19, 2026</text>
 </svg>
