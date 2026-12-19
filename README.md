@@ -39,7 +39,7 @@
           </picture>
           <br><strong>TruongPhoto</strong>
         </a>
-        · <strong>In progress</strong>
+        · <strong>In progress</strong> · <a href="https://github.com/iant4093/TruongPhoto/releases/tag/v0.1.188">v0.1.188</a>
         <br>Self-hosted photo library with on-device machine learning and search.
       </td>
     </tr>
@@ -54,7 +54,7 @@
           </picture>
           <br><strong>TruongSync</strong>
         </a>
-        · <strong>Done</strong>
+        · <strong>Done</strong> · <a href="https://github.com/iant4093/TruongSync/releases/tag/v0.1.114">v0.1.114</a>
         <br>SD card import, Google Drive sync, and geotagging.
       </td>
       <td width="50%" valign="top">
@@ -65,7 +65,7 @@
           </picture>
           <br><strong>TruongCam</strong>
         </a>
-        · <strong>Done</strong>
+        · <strong>Done</strong> · <a href="https://github.com/iant4093/TruongCam/releases/tag/build-34">build-34</a>
         <br>RAW camera app for iPhone.
       </td>
     </tr>
@@ -80,7 +80,7 @@
           </picture>
           <br><strong>TruongScaler</strong>
         </a>
-        · <strong>Done</strong>
+        · <strong>Done</strong> · <a href="https://github.com/iant4093/TruongScaler/releases/tag/build-36">build-36</a>
         <br>On-device 2× photo upscaling for iPhone.
       </td>
       <td width="50%" valign="top">
@@ -91,7 +91,7 @@
           </picture>
           <br><strong>TruongNoiser</strong>
         </a>
-        · <strong>Done</strong>
+        · <strong>Done</strong> · <a href="https://github.com/iant4093/TruongNoiser/releases/tag/build-21">build-21</a>
         <br>On-device photo noise reduction for iPhone.
       </td>
     </tr>
@@ -126,7 +126,7 @@
           </picture>
           <br><strong>TruongClips</strong>
         </a>
-        · <strong>In progress</strong>
+        · <strong>In progress</strong> · <a href="https://github.com/iant4093/TruongClips/releases/tag/v0.1.218">v0.1.218</a>
         <br>Instant replay recorder with a clip library and editor.
       </td>
       <td width="50%" valign="top">
@@ -137,7 +137,7 @@
           </picture>
           <br><strong>TruongStream</strong>
         </a>
-        · <strong>Done</strong>
+        · <strong>Done</strong> · <a href="https://github.com/iant4093/TruongStream/releases/tag/v1.0.95">v1.0.95</a>
         <br>Turns supported Canon, Sony, Nikon, and Fujifilm cameras into webcams.
       </td>
     </tr>
@@ -152,7 +152,7 @@
           </picture>
           <br><strong>TruongPaper</strong>
         </a>
-        · <strong>Done</strong>
+        · <strong>Done</strong> · <a href="https://github.com/iant4093/TruongPaper/releases/tag/v1.0.236">v1.0.236</a>
         <br>Wallpaper app with photography and Wallpaper Engine support.
       </td>
       <td width="50%" valign="top">
@@ -163,7 +163,7 @@
           </picture>
           <br><strong>TruongCleaner</strong>
         </a>
-        · <strong>Done</strong>
+        · <strong>Done</strong> · <a href="https://github.com/iant4093/TruongCleaner/releases/tag/build-65">build-65</a>
         <br>Disk cleanup utility for macOS.
       </td>
     </tr>
@@ -178,7 +178,7 @@
           </picture>
           <br><strong>TruongCode</strong>
         </a>
-        · <strong>In progress</strong>
+        · <strong>In progress</strong> · <a href="https://github.com/iant4093/TruongCode/releases/tag/v0.1.122">v0.1.122</a>
         <br>AI coding workbench for macOS and Windows, in the app or the terminal.
       </td>
       <td width="50%" valign="top">
@@ -189,7 +189,7 @@
           </picture>
           <br><strong>TruongLauncher</strong>
         </a>
-        · <strong>Done</strong>
+        · <strong>Done</strong> · <a href="https://github.com/iant4093/TruongLauncher/releases/tag/v0.1.35">v0.1.35</a>
         <br>Installs, opens and updates every Truong app.
       </td>
     </tr>
