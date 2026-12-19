@@ -1,12 +1,14 @@
-"""Keeps each app card in README.md in step with the app's latest release.
+"""Keeps each card in README.md in step with the app's latest release.
 
-A card's name line reads "<status> · <version> · <date>" in small print; the
-status label is hand-written and kept, the version and date come from the
-release. Right under it, a centered row of download buttons links to the
-release's macOS, Windows and iPhone installers, so the buttons line up across a
-row however long each description is. Everything else stays as written.
+Each card has the app name as a heading, then a row of small pills (status,
+version, release date), then download buttons, then the description. The
+status label is hand-written in the card's "<!-- status: ... -->" comment and
+kept; the version, date, pills and buttons come from the latest release. The
+pills are drawn into assets/badges as light and dark SVGs. Everything else
+stays as written.
 """
 import datetime
+import html
 import json
 import os
 import re
@@ -14,7 +16,7 @@ import urllib.request
 
 OWNER = os.environ["OWNER"]
 TOKEN = os.environ["GH_TOKEN"]
-# Left as written: not an app, or looked after elsewhere.
+# Left as written apart from the status pill: not an app, or looked after elsewhere.
 SKIP = {"photographywebsite", "TruongFlix", "TruongRoom"}
 RELEASE_TAG = re.compile(r"^(v\d|build-\d)")
 # Installer kinds, in the order the buttons are shown.
@@ -23,11 +25,71 @@ PLATFORMS = [
     ("windows", "Windows", re.compile(r"(Setup\.exe|\.msi)$", re.I)),
     ("iphone", "iPhone", re.compile(r"\.ipa$", re.I)),
 ]
+BUTTON_HEIGHT = 32
+PILL_HEIGHT = 22
 
-NAME_LINE = re.compile(
-    rf'^(\s*)<p align="center"><a href="https://github\.com/{re.escape(OWNER)}/([^"/]+)">'
-    r'<strong>([^<]+)</strong></a><br><sub>([^<·]*?)(?: · <a [^>]*>[^<]*</a> · [A-Z][a-z]{2} \d{1,2}, \d{4})?</sub></p>\s*$')
+HEADING = re.compile(
+    rf'^(\s*)<h3 align="center"><a href="https://github\.com/{re.escape(OWNER)}/([^"/]+)">([^<]+)</a></h3>\s*$')
+STATUS = re.compile(r'^\s*<p align="center"><!-- status: ([^>]*?) -->')
 DOWNLOADS = re.compile(r'^\s*<p align="center"><!-- downloads -->')
+
+THEMES = {
+    "light": dict(bg="#f6f8fa", border="#d0d7de", fg="#1f2328", sub="#59636e",
+                  green="#1a7f37", amber="#bf8700", blue="#0969da", gray="#818b98"),
+    "dark": dict(bg="#151b23", border="#3d444d", fg="#f0f6fc", sub="#9198a1",
+                 green="#3fb950", amber="#d29922", blue="#4493f8", gray="#9198a1"),
+}
+FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+# Rough glyph widths at 12px, used to size each pill; textLength keeps the text inside it.
+NARROW, WIDE = set("ijl.,:;'|!I1 "), set("mwMW%@")
+
+
+def text_width(text):
+    w = 0.0
+    for ch in text:
+        if ch in NARROW:
+            w += 3.4
+        elif ch in WIDE:
+            w += 10.0
+        elif ch.isupper() or ch.isdigit():
+            w += 7.4
+        else:
+            w += 6.5
+    return w
+
+
+def status_color(status):
+    s = status.lower()
+    if s in ("done", "live"):
+        return "green"
+    if s == "beta":
+        return "blue"
+    if "progress" in s or "%" in s:
+        return "amber"
+    return "gray"
+
+
+def pills_svg(parts, color, theme):
+    c = THEMES[theme]
+    x, items = 0.5, []
+    for i, text in enumerate(parts):
+        tw = text_width(text)
+        dot = 14 if i == 0 else 0
+        w = 10 + dot + tw + 10
+        items.append(f'<rect x="{x:.1f}" y="0.5" width="{w:.1f}" height="{PILL_HEIGHT - 1}" '
+                     f'rx="{(PILL_HEIGHT - 1) / 2}" fill="{c["bg"]}" stroke="{c["border"]}"/>')
+        if dot:
+            items.append(f'<circle cx="{x + 13:.1f}" cy="{PILL_HEIGHT / 2}" r="3.5" fill="{c[color]}"/>')
+        fill = c["fg"] if i == 0 else c["sub"]
+        weight = 600 if i == 0 else 500
+        items.append(f'<text x="{x + 10 + dot:.1f}" y="15" fill="{fill}" font-family="{FONT}" '
+                     f'font-size="12" font-weight="{weight}" textLength="{tw:.1f}" '
+                     f'lengthAdjust="spacingAndGlyphs">{html.escape(text)}</text>')
+        x += w + 6
+    width = x - 6 + 0.5
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{PILL_HEIGHT}" '
+            f'viewBox="0 0 {width:.1f} {PILL_HEIGHT}" role="img" aria-label="{html.escape(" · ".join(parts))}">\n  '
+            + "\n  ".join(items) + "\n</svg>\n")
 
 
 def latest(repo):
@@ -53,6 +115,11 @@ def date_label(iso):
     return f"{day:%b} {day.day}, {day.year}"
 
 
+def picture(src_base, height, alt):
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{src_base}-dark.svg">'
+            f'<img src="{src_base}-light.svg" height="{height}" alt="{html.escape(alt)}"></picture>')
+
+
 def buttons(repo, rel):
     out = []
     for key, label, pattern in PLATFORMS:
@@ -60,13 +127,17 @@ def buttons(repo, rel):
             if pattern.search(asset["name"]):
                 url = (f"https://github.com/{OWNER}/{repo}/releases/download/"
                        f"{rel['tag_name']}/{asset['name']}")
-                out.append(
-                    f'<a href="{url}"><picture>'
-                    f'<source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/{key}-dark.svg">'
-                    f'<img src="./assets/buttons/{key}-light.svg" height="40" alt="Download for {label}">'
-                    f'</picture></a>')
+                out.append(f'<a href="{url}">'
+                           f'{picture(f"./assets/buttons/{key}", BUTTON_HEIGHT, f"Download for {label}")}</a>')
                 break
     return " ".join(out)
+
+
+def write_pills(slug, parts, color):
+    os.makedirs("assets/badges", exist_ok=True)
+    for theme in THEMES:
+        with open(f"assets/badges/{slug}-{theme}.svg", "w", encoding="utf-8") as f:
+            f.write(pills_svg(parts, color, theme))
 
 
 def main():
@@ -74,35 +145,46 @@ def main():
         lines = f.read().split("\n")
 
     out = []
-    rewritten = False  # this card's button row was just rewritten under its name
-    for line in lines:
-        if "</td>" in line:
-            rewritten = False
-        if DOWNLOADS.match(line):
-            if not rewritten:
-                out.append(line)  # no release info this run: keep the buttons as they are
-            continue
-        m = NAME_LINE.match(line)
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m = HEADING.match(line)
         if not m:
             out.append(line)
+            i += 1
             continue
-        rewritten = False
-        indent, repo, name, status = m.groups()
-        status = status.strip()
+        indent, repo, _name = m.groups()
+        out.append(line)
+        i += 1
+        # The card's own status and button rows follow the heading.
+        old_status = old_downloads = None
+        while i < len(lines) and (STATUS.match(lines[i]) or DOWNLOADS.match(lines[i])):
+            if STATUS.match(lines[i]):
+                old_status = lines[i]
+            else:
+                old_downloads = lines[i]
+            i += 1
+        status = STATUS.match(old_status).group(1).strip() if old_status else ""
+        slug = repo.lower()
         rel = None if repo in SKIP else latest(repo)
-        if not rel:
-            out.append(line)
+        if rel is None and repo not in SKIP:
+            # No release info this run: keep the card as it is.
+            out += [x for x in (old_status, old_downloads) if x]
             continue
-        tag = rel["tag_name"]
-        out.append(f'{indent}<p align="center"><a href="https://github.com/{OWNER}/{repo}">'
-                   f'<strong>{name}</strong></a><br><sub>{status} · '
-                   f'<a href="https://github.com/{OWNER}/{repo}/releases/tag/{tag}">{tag}</a>'
-                   f' · {date_label(rel["published_at"])}</sub></p>')
-        row = buttons(repo, rel)
+        parts = [status] if status else []
+        link = f"https://github.com/{OWNER}/{repo}"
+        if rel:
+            tag = rel["tag_name"]
+            parts += [tag, date_label(rel["published_at"])]
+            link = f"https://github.com/{OWNER}/{repo}/releases/tag/{tag}"
+            print(f"{repo}: {tag}")
+        if parts:
+            write_pills(slug, parts, status_color(status))
+            out.append(f'{indent}<p align="center"><!-- status: {status} --><a href="{link}">'
+                       f'{picture(f"./assets/badges/{slug}", PILL_HEIGHT, " · ".join(parts))}</a></p>')
+        row = buttons(repo, rel) if rel else ""
         if row:
             out.append(f'{indent}<p align="center"><!-- downloads -->{row}</p>')
-        rewritten = True
-        print(f"{repo}: {tag}")
 
     with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(out))
