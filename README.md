@@ -112,12 +112,13 @@
         <a href="https://github.com/iant4093/TruongFlix">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/truongflix-dark.webp">
-            <img src="./assets/projects/truongflix.webp" width="100%" alt="">
+            <img src="./assets/projects/truongflix.webp" width="100%" alt="TruongFlix home screen with Sprite Fright, © Blender Foundation">
           </picture>
         </a>
         <h3 align="center"><a href="https://github.com/iant4093/TruongFlix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truongflix-dark.svg"><img src="./assets/titles/truongflix-light.svg" height="32" alt="TruongFlix"></picture></a></h3>
-        <p align="center"><!-- status: 95% done --><a href="https://github.com/iant4093/TruongFlix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongflix-dark.svg"><img src="./assets/badges/truongflix-light.svg" height="22" alt="95% done"></picture></a></p>
-        <p align="center">Desktop media library and player for macOS and Windows.</p>
+        <p align="center"><!-- status: 95% done --><a href="https://github.com/iant4093/TruongFlix/releases/tag/v4.0.8"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongflix-dark.svg"><img src="./assets/badges/truongflix-light.svg" height="22" alt="95% done · v4.0.8 · Dec 29, 2026"></picture></a></p>
+        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongFlix/releases/download/v4.0.8/TruongFlix-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="32" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongFlix/releases/download/v4.0.8/TruongFlix-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
+        <p align="center">Personal media server and player for movies, shows and music.</p>
       </td>
     </tr>
   </tbody>
@@ -127,7 +128,7 @@
         <a href="https://github.com/iant4093/TruongClips">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/truongclips-dark.webp">
-            <img src="./assets/projects/truongclips.webp" width="100%" alt="">
+            <img src="./assets/projects/truongclips.webp" width="100%" alt="TruongClips library with clips from Sintel and Big Buck Bunny, © Blender Foundation">
           </picture>
         </a>
         <h3 align="center"><a href="https://github.com/iant4093/TruongClips"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truongclips-dark.svg"><img src="./assets/titles/truongclips-light.svg" height="32" alt="TruongClips"></picture></a></h3>
@@ -188,10 +189,53 @@
         </a>
         <h3 align="center"><a href="https://github.com/iant4093/TruongCode"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truongcode-dark.svg"><img src="./assets/titles/truongcode-light.svg" height="32" alt="TruongCode"></picture></a></h3>
         <p align="center"><!-- status: In progress --><a href="https://github.com/iant4093/TruongCode/releases/tag/v0.1.279"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongcode-dark.svg"><img src="./assets/badges/truongcode-light.svg" height="22" alt="In progress · v0.1.279 · Dec 29, 2026"></picture></a></p>
-        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongCode/releases/download/v0.1.279/TruongCode-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="32" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongCode/releases/download/v0.1.279/TruongCode-Windows-arm64-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
+        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongCode/releases/download/v0.1.279/TruongCode-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="32" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongCode/releases/download/v0.1.279/TruongCode-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
         <p align="center">AI coding workbench for macOS and Windows, in the app or the terminal.</p>
       </td>
       <td width="50%" valign="top">
+        <a href="https://github.com/iant4093/TruongChat">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/truongchat-dark.webp">
+            <img src="./assets/projects/truongchat.webp" width="100%" alt="">
+          </picture>
+        </a>
+        <h3 align="center"><a href="https://github.com/iant4093/TruongChat"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truongchat-dark.svg"><img src="./assets/titles/truongchat-light.svg" height="32" alt="TruongChat"></picture></a></h3>
+        <p align="center"><!-- status: In progress --><a href="https://github.com/iant4093/TruongChat/releases/tag/v1.0.30"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongchat-dark.svg"><img src="./assets/badges/truongchat-light.svg" height="22" alt="In progress · v1.0.30 · Dec 20, 2026"></picture></a></p>
+        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongChat/releases/download/v1.0.30/TruongChat-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="32" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongChat/releases/download/v1.0.30/TruongChat-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
+        <p align="center">Private voice, text and screen sharing for small groups, with no server.</p>
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td width="50%" valign="top">
+        <a href="https://github.com/iant4093/TruongFiles">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/truongfiles-dark.webp">
+            <img src="./assets/projects/truongfiles.webp" width="100%" alt="">
+          </picture>
+        </a>
+        <h3 align="center"><a href="https://github.com/iant4093/TruongFiles"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truongfiles-dark.svg"><img src="./assets/titles/truongfiles-light.svg" height="32" alt="TruongFiles"></picture></a></h3>
+        <p align="center"><!-- status: In progress --><a href="https://github.com/iant4093/TruongFiles"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongfiles-dark.svg"><img src="./assets/badges/truongfiles-light.svg" height="22" alt="In progress"></picture></a></p>
+        <p align="center">File manager for macOS and Windows with split panes and fast search.</p>
+      </td>
+      <td width="50%" valign="top">
+        <a href="https://github.com/iant4093/TruongRadar">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/truongradar-dark.webp">
+            <img src="./assets/projects/truongradar.webp" width="100%" alt="">
+          </picture>
+        </a>
+        <h3 align="center"><a href="https://github.com/iant4093/TruongRadar"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truongradar-dark.svg"><img src="./assets/titles/truongradar-light.svg" height="32" alt="TruongRadar"></picture></a></h3>
+        <p align="center"><!-- status: Beta --><a href="https://github.com/iant4093/TruongRadar/releases/tag/v0.3.0-rc.3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongradar-dark.svg"><img src="./assets/badges/truongradar-light.svg" height="22" alt="Beta · v0.3.0-rc.3 · Dec 29, 2026"></picture></a></p>
+        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongRadar/releases/download/v0.3.0-rc.3/TruongRadar-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
+        <p align="center">Shows game sounds on screen for Deaf and hard-of-hearing players on Windows.</p>
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td colspan="2" width="100%" valign="top">
         <a href="https://github.com/iant4093/TruongLauncher">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/truonglauncher-dark.webp">
@@ -199,8 +243,8 @@
           </picture>
         </a>
         <h3 align="center"><a href="https://github.com/iant4093/TruongLauncher"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truonglauncher-dark.svg"><img src="./assets/titles/truonglauncher-light.svg" height="32" alt="TruongLauncher"></picture></a></h3>
-        <p align="center"><!-- status: Done --><a href="https://github.com/iant4093/TruongLauncher/releases/tag/v1.0.84"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truonglauncher-dark.svg"><img src="./assets/badges/truonglauncher-light.svg" height="22" alt="Done · v1.0.84 · Dec 22, 2026"></picture></a></p>
-        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongLauncher/releases/download/v1.0.84/TruongLauncher-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="32" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongLauncher/releases/download/v1.0.84/TruongLauncher-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
+        <p align="center"><!-- status: Done --><a href="https://github.com/iant4093/TruongLauncher/releases/tag/v1.0.87"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truonglauncher-dark.svg"><img src="./assets/badges/truonglauncher-light.svg" height="22" alt="Done · v1.0.87 · Dec 29, 2026"></picture></a></p>
+        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongLauncher/releases/download/v1.0.87/TruongLauncher-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="32" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongLauncher/releases/download/v1.0.87/TruongLauncher-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
         <p align="center">Installs, opens and updates every Truong app.</p>
       </td>
     </tr>
