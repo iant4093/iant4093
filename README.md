@@ -116,7 +116,7 @@
           </picture>
         </a>
         <h3 align="center"><a href="https://github.com/iant4093/TruongFlix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truongflix-dark.svg"><img src="./assets/titles/truongflix-light.svg" height="32" alt="TruongFlix"></picture></a></h3>
-        <p align="center"><!-- status: 95% done --><a href="https://github.com/iant4093/TruongFlix/releases/tag/v4.0.8"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongflix-dark.svg"><img src="./assets/badges/truongflix-light.svg" height="22" alt="95% done · v4.0.8 · Dec 29, 2026"></picture></a></p>
+        <p align="center"><!-- status: Done --><a href="https://github.com/iant4093/TruongFlix/releases/tag/v4.0.8"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongflix-dark.svg"><img src="./assets/badges/truongflix-light.svg" height="22" alt="Done · v4.0.8 · Dec 29, 2026"></picture></a></p>
         <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongFlix/releases/download/v4.0.8/TruongFlix-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="32" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongFlix/releases/download/v4.0.8/TruongFlix-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
         <p align="center">Personal media server and player for movies, shows and music.</p>
       </td>
@@ -132,7 +132,7 @@
           </picture>
         </a>
         <h3 align="center"><a href="https://github.com/iant4093/TruongClips"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truongclips-dark.svg"><img src="./assets/titles/truongclips-light.svg" height="32" alt="TruongClips"></picture></a></h3>
-        <p align="center"><!-- status: In progress --><a href="https://github.com/iant4093/TruongClips/releases/tag/v2.1.321"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongclips-dark.svg"><img src="./assets/badges/truongclips-light.svg" height="22" alt="In progress · v2.1.321 · Dec 29, 2026"></picture></a></p>
+        <p align="center"><!-- status: Done --><a href="https://github.com/iant4093/TruongClips/releases/tag/v2.1.321"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongclips-dark.svg"><img src="./assets/badges/truongclips-light.svg" height="22" alt="Done · v2.1.321 · Dec 29, 2026"></picture></a></p>
         <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongClips/releases/download/v2.1.321/TruongClips-macOS.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/macos-dark.svg"><img src="./assets/buttons/macos-light.svg" height="32" alt="Download for macOS"></picture></a> <a href="https://github.com/iant4093/TruongClips/releases/download/v2.1.321/TruongClips-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
         <p align="center">Instant replay recorder with a clip library and editor.</p>
       </td>
