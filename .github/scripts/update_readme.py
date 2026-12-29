@@ -17,7 +17,7 @@ import urllib.request
 OWNER = os.environ["OWNER"]
 TOKEN = os.environ["GH_TOKEN"]
 # Left as written apart from the status pill: not an app, or looked after elsewhere.
-SKIP = {"photographywebsite", "TruongFlix", "TruongRoom"}
+SKIP = {"photographywebsite", "TruongRoom"}
 RELEASE_TAG = re.compile(r"^(v\d|build-\d)")
 # Installer kinds, in the order the buttons are shown.
 PLATFORMS = [
@@ -87,11 +87,12 @@ def latest(repo):
     except Exception as e:  # noqa: BLE001 - one app's error must not stop the rest
         print(f"{repo}: no release info ({e})")
         return None
-    for rel in releases:
-        if not rel["draft"] and not rel["prerelease"] and RELEASE_TAG.match(rel["tag_name"]):
-            return rel
+    app = [r for r in releases if not r["draft"] and RELEASE_TAG.match(r["tag_name"])]
+    # A full release first; an app that only has release candidates shows the newest of those.
+    for rel in [r for r in app if not r["prerelease"]] + app:
+        return rel
     print(f"{repo}: no app release yet")
-    return None
+    return {}
 
 
 def date_label(iso):
@@ -107,7 +108,8 @@ def picture(src_base, height, alt):
 def buttons(repo, rel):
     out = []
     for key, label, pattern in PLATFORMS:
-        for asset in rel.get("assets", []):
+        # An app with an ARM64 installer too links the usual one.
+        for asset in sorted(rel.get("assets", []), key=lambda a: "arm64" in a["name"].lower()):
             if pattern.search(asset["name"]):
                 url = (f"https://github.com/{OWNER}/{repo}/releases/download/"
                        f"{rel['tag_name']}/{asset['name']}")
