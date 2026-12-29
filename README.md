@@ -235,11 +235,11 @@
   </tbody>
   <tbody>
     <tr>
-      <td colspan="2" width="100%" valign="top">
+      <td colspan="2" width="100%" align="center" valign="top">
         <a href="https://github.com/iant4093/TruongLauncher">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/truonglauncher-dark.webp">
-            <img src="./assets/projects/truonglauncher.webp" width="100%" alt="">
+            <img src="./assets/projects/truonglauncher.webp" width="48%" alt="">
           </picture>
         </a>
         <h3 align="center"><a href="https://github.com/iant4093/TruongLauncher"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truonglauncher-dark.svg"><img src="./assets/titles/truonglauncher-light.svg" height="32" alt="TruongLauncher"></picture></a></h3>
