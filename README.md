@@ -243,8 +243,8 @@
           </picture>
         </a>
         <h3 align="center"><a href="https://github.com/iant4093/TruongRadar"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/titles/truongradar-dark.svg"><img src="./assets/titles/truongradar-light.svg" height="32" alt="TruongRadar"></picture></a></h3>
-        <p align="center"><!-- status: Beta --><a href="https://github.com/iant4093/TruongRadar/releases/tag/v1.0.3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongradar-dark.svg"><img src="./assets/badges/truongradar-light.svg" height="22" alt="Beta · v1.0.3 · Dec 30, 2026"></picture></a></p>
-        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongRadar/releases/download/v1.0.3/TruongRadar-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
+        <p align="center"><!-- status: In progress --><a href="https://github.com/iant4093/TruongRadar/releases/tag/v1.0.4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/truongradar-dark.svg"><img src="./assets/badges/truongradar-light.svg" height="22" alt="In progress · v1.0.4 · Dec 30, 2026"></picture></a></p>
+        <p align="center"><!-- downloads --><a href="https://github.com/iant4093/TruongRadar/releases/download/v1.0.4/TruongRadar-Windows-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/buttons/windows-dark.svg"><img src="./assets/buttons/windows-light.svg" height="32" alt="Download for Windows"></picture></a></p>
         <p align="center">Shows game sounds on screen for Deaf and hard-of-hearing players on Windows.</p>
       </td>
     </tr>
